@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[3981],{3981(r,e,a){a.d(e,{createRailroadServices:()=>s.l});var s=a(3701);a(184)}}]);

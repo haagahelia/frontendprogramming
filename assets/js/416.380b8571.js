@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[416],{416(r,e,s){s.r(e)}}]);

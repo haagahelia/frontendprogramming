@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[6236],{6236(e,r,n){n.d(r,{createCynefinServices:()=>s.t});var s=n(9760);n(184)}}]);

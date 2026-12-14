@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[8122],{8122(e,r,a){a.d(r,{createPacketServices:()=>s.$});var s=a(8484);a(184)}}]);

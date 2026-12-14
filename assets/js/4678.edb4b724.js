@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[4678],{4678(e,r,s){s.d(r,{createPieServices:()=>a.f});var a=s(8701);s(184)}}]);

@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkfrontendcourse||=[]).push([[2580],{2580(e,r,s){s.d(r,{createWardleyServices:()=>a.J});var a=s(120);s(184)}}]);

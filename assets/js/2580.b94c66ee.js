@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[2580],{2580(e,r,a){a.d(r,{createWardleyServices:()=>s.J});var s=a(120);a(184)}}]);

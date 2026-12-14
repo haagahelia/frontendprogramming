@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkfrontendcourse||=[]).push([[2194],{2194(e,r,s){s.d(r,{createTreemapServices:()=>a.d});var a=s(1048);s(184)}}]);

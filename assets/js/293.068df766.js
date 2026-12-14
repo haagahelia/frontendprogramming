@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontendcourse)?globalThis.webpackChunkfrontendcourse:globalThis.webpackChunkfrontendcourse=[]).push([[293],{293(e,r,n){n.d(r,{createEventModelingServices:()=>s.g});var s=n(4607);n(184)}}]);
