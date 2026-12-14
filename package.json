@@ -19,7 +19,7 @@
     "@docusaurus/theme-live-codeblock": "^3.10.2",
     "@docusaurus/theme-mermaid": "^3.10.2",
     "@docusaurus/theme-search-algolia": "^3.10.2",
-    "@mdx-js/react": "^3.0.0",  
+    "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
@@ -47,10 +47,13 @@
   "engines": {
     "node": ">=18.0"
   },
-    "overrides": {
+  "overrides": {
     "brace-expansion": "^5.0.8",
     "serialize-javascript": "^7.0.5",
     "tinypool": "^2.1.2",
     "uuid": "^11.1.1"
+  },
+  "allowScripts": {
+    "core-js@3.51.0": true
   }
 }

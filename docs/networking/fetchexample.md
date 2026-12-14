@@ -6,29 +6,23 @@ sidebar_position: 4
 Before using a REST API, it's essential to read its documentation. This will help you understand how to make API calls and how the response payload looks like.
 
 ### NASA APOD API
-The following example uses the **NASA APOD** API, that displays daily astronomy picture or video (https://api.nasa.gov/). The example sends a request to the NASA APOD API and displays the daily image and explanation that we receive in a response.
+The following example uses the **NASA APOD** API, that displays daily astronomy picture or video (https://api.nasa.gov/). The v2 endpoint returns an array of APOD records. The example uses its first (latest) record to display the daily image and title.
 
 Rest API can be called by using the following URL using the `GET` method:
-https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY
+https://science.nasa.gov/wp-json/wp/v2/apod-basic
 
-The response payload contains `explanation` and `url` properties. The `media_type` property can be used to check if the daily media is video or image.
-
-#### Response
-The response payload looks like the image below:
-
-![Nasa API response](./img/nasa1.png)
+The response payload is an array of APOD objects, one for each returned day. Each object contains `title`, `url`, and `hdurl` properties. The `url` links to the APOD article; `hdurl` is the full-size image URL when available. The `media_type` property indicates whether the daily media is an image, video, or another type.
 
 #### State for response data
-We will create a React app that calls the NASA APOD API and displays the daily image and explanation. We need a state to store data from the response (image url, explanation, and type of media). Let's first define a type for our state:
+We will create a React app that calls the NASA APOD API and displays the daily image and title. We need a state to store data from the response (image URL, APOD article URL, title, and media type). Let's first define a type for our state:
 ```ts
 type ApodData = {
-  copyright: string;
   date: string;
   explanation: string;
   media_type: string;
-  service_version: string;
   title: string;
   url: string;
+  hdurl?: string;
 }
 ```
 The, we define a state where payload is stored:
@@ -46,35 +40,33 @@ The fetch API call is made inside the `useEffect` hook, and the second argument 
 When the response arrives, the response data is saved to the `data` state, and UI is re-rendered automatically by React.
 ```js
 useEffect(() => {
-  fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY')
+  fetch('https://science.nasa.gov/wp-json/wp/v2/apod-basic')
   .then(response =>  { 
     if (!response.ok)
       throw new Error("Error in fetch: " + response.statusText);  
     
     return response.json();
   })
-  .then(responseData => setData(responseData))
+  .then(responseData => setData(responseData[0]))
   .catch(err => console.error(err))
 }, []);
 ```
 #### Display data
-Then, we will use conditional rendering. We will check the `media_type` and render either an image or video. We use the optional chaining (`?`) to safely access `data` object that might be `null` or `undefined`.
+Then, we will use conditional rendering. We will check the `media_type` and render an image when available, or link to the APOD article for other media. We use optional chaining (`?`) to safely access the `data` object that might be `null` or `undefined`.
 ```tsx
-if (data?.media_type === "image") {
+if (data?.media_type === "image" && data.hdurl) {
   return (
     <>
-      <p>Explanation: {data?.explanation}</p>
-      <img alt="APOD image" src={data.url} />
+      <h1>Explanation: {data?.title}</h1>
+      <img alt="APOD image" src={data.hdurl} />
     </>
   );
 }
 else {
   return (
     <>
-      <p>Explanation: {data?.explanation}</p>
-      <video controls width="500" height="500">
-        <source src={data?.url} type="video/mp4" />
-      </video> 
+      <h1>{data?.title}</h1>
+      <a href={data?.url}>View the APOD article</a>
     </>
   );
 }
@@ -83,18 +75,15 @@ Or using inline conditional rendering
 ```jsx
 return (
   <>
-    <p>Explanation: {data?.explanation}</p>
-    { data?.media_type === 'video' &&      { 
-        <video controls width="500" height="500">
-          <source src={data?.url} type="video/mp4" />
-        </video> 
-    }        
-    { data?.media_type === 'image' && 
-        <img  alt="APOD image" src={data?.url} /> 
-    }
+    <h1>{data?.title}</h1>
+    {data?.media_type === 'image' && data.hdurl
+      ? <img alt="APOD image" src={data.hdurl} />
+      : data?.url && <a href={data.url}>View the APOD article</a>}
   </>
 );
 ```
+The component looks now the following:
+
 ![Nasa API example](./img/nasa2.png)
 
 To show loading indicator, we can create a state to track the loading status. The intial value of the state is `false`
@@ -106,12 +95,12 @@ We update it's value to `true` when the fetch starts. We then set it back to `fa
 React.useEffect(() => {
   //highlight-next-line
   setLoading(true);
-  fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY')
+  fetch('https://science.nasa.gov/wp-json/wp/v2/apod-basic')
     .then(response => { 
       if (!response.ok) throw new Error("Error in fetch: " + response.statusText);  
       return response.json();
     })
-    .then(responseData => setData(responseData))
+    .then(responseData => setData(responseData[0]))
     .catch(err => console.error(err))
     //highlight-next-line
     .finally(() => setLoading(false));
@@ -125,15 +114,10 @@ if  (loading) {
 else {
   return (
     <>
-      <p>Explanation: {data?.explanation}</p>
-      { data?.media_type === 'video' &&      { 
-        <video controls width="500" height="500">
-          <source src={data?.url} type="video/mp4" />
-        </video> 
-      }        
-      { data?.media_type === 'image' && 
-        <img  alt="APOD image" src={data?.url} /> 
-      }
+      <h1>{data?.title}</h1>
+      {data?.media_type === 'image' && data.hdurl
+        ? <img alt="APOD image" src={data.hdurl} />
+        : data?.url && <a href={data.url}>View the APOD article</a>}
     </>
   );    
 }
